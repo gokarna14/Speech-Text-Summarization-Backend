@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request
 from flask_restful import Api, Resource, reqparse
-from flask_jwt import JWT, jwt_required
+# from flask_jwt_extended import JWT, jwt_required
 # from security import authenticate, identity
 from dbInteractor import Text as TextDB
 from dbInteractor import Summary as SummaryDB
