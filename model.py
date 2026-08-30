@@ -6,9 +6,21 @@ from sklearn.decomposition import TruncatedSVD
 from gensim.parsing.preprocessing import remove_stopwords
 import string
 
-from transformers import pipeline
-summarizer = pipeline('summarization')
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
+tokenizer = AutoTokenizer.from_pretrained('sshleifer/distilbart-cnn-12-6')
+model = AutoModelForSeq2SeqLM.from_pretrained('sshleifer/distilbart-cnn-12-6')
+
+def summarizer(text, max_length=130, min_length=30, **kwargs):
+    inputs = tokenizer(text, return_tensors="pt", max_length=1024, truncation=True)
+    summary_ids = model.generate(
+        inputs["input_ids"],
+        max_length=max_length,
+        min_length=min_length,
+        early_stopping=True
+    )
+    summary = tokenizer.decode(summary_ids[0], skip_special_tokens=True)
+    return [{"summary_text": summary}]
     
 def abs_summary(article):
     l = len(list(article.split()))
@@ -70,7 +82,7 @@ def extractandfeature(name,compression):
     topic_encoded_df = pd.DataFrame(lsa, columns=["topic1"])
     topic_encoded_df["without_stopwords"] = without_stopwords
     # topic_encoded_df[["without_stopwords", "topic1"]]
-    dictionary = vectorizer.get_feature_names()
+    dictionary = vectorizer.get_feature_names_out()
     # print(dictionary)
     encoding_matrix = pd.DataFrame(svd.components_, index=[
                                    "topic1"], columns=dictionary).T

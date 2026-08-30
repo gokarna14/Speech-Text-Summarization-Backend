@@ -28,8 +28,8 @@ import json
 class Text:
     connection = mysql.connector.connect(
             host="localhost",
-            user="root",
-            password="kshitiz123",
+            user="app_user",
+            password="root123",
             port = 3306, # for Mamp users
             database='major_project'
         )
@@ -39,8 +39,8 @@ class Text:
         if not Text.connection.is_connected():
             Text.connection = mysql.connector.connect(
                 host="localhost",
-                user="root",
-                password="kshitiz123",
+                user="app_user",
+                password="root123",
                 port = 3306, # for Mamp users
                 database='major_project'
                 )
@@ -133,8 +133,8 @@ class Text:
 class Summary:
     connection = mysql.connector.connect(
             host="localhost",
-            user="root",
-            password="kshitiz123",
+            user="app_user",
+            password="root123",
             port = 3306, # for Mamp users
             database='major_project'
         )
@@ -144,8 +144,8 @@ class Summary:
         if not Summary.connection.is_connected():
             Summary.connection = mysql.connector.connect(
                 host="localhost",
-                user="root",
-                password="kshitiz123",
+                user="app_user",
+                password="root123",
                 port = 3306, # for Mamp users
                 database='major_project'
                 )
